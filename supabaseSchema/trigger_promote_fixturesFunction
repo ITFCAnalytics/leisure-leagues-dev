@@ -1,0 +1,6 @@
+BEGIN
+    PERFORM public.promote_fixtures('Longest 30');
+
+    -- Return value is ignored for an AFTER statement trigger.
+    RETURN NULL;
+END;

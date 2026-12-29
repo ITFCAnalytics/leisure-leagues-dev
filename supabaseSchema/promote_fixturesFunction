@@ -1,0 +1,64 @@
+DECLARE
+    v_team text := lower(btrim(p_team_name));
+    v_changed bigint;
+BEGIN
+    IF v_team IS NULL OR v_team = '' THEN
+        RAISE EXCEPTION 'p_team_name must contain your team name';
+    END IF;
+
+    -- Refuse to create a dimension record without a usable business key.
+    IF EXISTS (
+        SELECT 1
+        FROM public."stg.Fixtures" AS s
+        WHERE s."fixtureDateTime" IS NULL
+          AND (lower(btrim(s."homeTeam")) = v_team
+               OR lower(btrim(s."awayTeam")) = v_team)
+    ) THEN
+        RAISE EXCEPTION 'A staging fixture for % has a NULL fixtureDateTime',
+            p_team_name;
+    END IF;
+
+    -- DISTINCT ON prevents one INSERT from updating the same business key twice.
+    -- Latest createdAt wins; fixtureId breaks ties deterministically.
+    WITH latest AS (
+        SELECT DISTINCT ON (s."fixtureDateTime")
+            s.*
+        FROM public."stg.Fixtures" AS s
+        WHERE lower(btrim(s."homeTeam")) = v_team
+           OR lower(btrim(s."awayTeam")) = v_team
+        ORDER BY s."fixtureDateTime", s."createdAt" DESC, s."fixtureId" DESC
+    ), prepared AS (
+        SELECT
+            s."fixtureDateTime",
+            CASE WHEN lower(s."fixtureStatus") = 'approved'
+                THEN 'Played' ELSE 'Upcoming'
+            END AS "fixtureStatus",
+            CASE WHEN lower(btrim(s."homeTeam")) = v_team
+                 THEN s."awayTeam" ELSE s."homeTeam"
+            END AS "fixtureName",
+            CASE
+                WHEN s."homeScore" IS NULL OR s."awayScore" IS NULL THEN NULL
+                WHEN lower(btrim(s."homeTeam")) = v_team
+                    THEN s."homeScore"::text || '-' || s."awayScore"::text
+                ELSE s."awayScore"::text || '-' || s."homeScore"::text
+            END AS "fixtureScore"
+        FROM latest AS s
+    )
+    INSERT INTO public."dim.Fixtures" AS d (
+        "fixtureDateTime", "fixtureStatus", "fixtureName", "fixtureScore"
+    )
+    SELECT "fixtureDateTime", "fixtureStatus", "fixtureName", "fixtureScore"
+    FROM prepared
+    WHERE true
+    ON CONFLICT ("fixtureDateTime") DO UPDATE
+    SET "fixtureStatus" = EXCLUDED."fixtureStatus",
+        "fixtureName"   = EXCLUDED."fixtureName",
+        "fixtureScore"  = EXCLUDED."fixtureScore"
+    WHERE ROW(d."fixtureStatus", d."fixtureName", d."fixtureScore")
+          IS DISTINCT FROM
+          ROW(EXCLUDED."fixtureStatus", EXCLUDED."fixtureName",
+              EXCLUDED."fixtureScore");
+
+    GET DIAGNOSTICS v_changed = ROW_COUNT;
+    RETURN v_changed;
+END;

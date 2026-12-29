@@ -1,0 +1,425 @@
+{
+    "columns": [
+        {
+            "data_type": "integer",
+            "table_name": "dim.Fixtures",
+            "column_name": "fixtureKey",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 1,
+            "identity_generation": "BY DEFAULT"
+        },
+        {
+            "data_type": "text",
+            "table_name": "dim.Fixtures",
+            "column_name": "fixtureStatus",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 2,
+            "identity_generation": null
+        },
+        {
+            "data_type": "timestamp without time zone",
+            "table_name": "dim.Fixtures",
+            "column_name": "fixtureDateTime",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 3,
+            "identity_generation": null
+        },
+        {
+            "data_type": "text",
+            "table_name": "dim.Fixtures",
+            "column_name": "fixtureName",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 4,
+            "identity_generation": null
+        },
+        {
+            "data_type": "text",
+            "table_name": "dim.Fixtures",
+            "column_name": "fixtureScore",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 5,
+            "identity_generation": null
+        },
+        {
+            "data_type": "bigint",
+            "table_name": "dim.Metrics",
+            "column_name": "metricKey",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 1,
+            "identity_generation": "BY DEFAULT"
+        },
+        {
+            "data_type": "text",
+            "table_name": "dim.Metrics",
+            "column_name": "metricName",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 2,
+            "identity_generation": null
+        },
+        {
+            "data_type": "timestamp with time zone",
+            "table_name": "dim.Metrics",
+            "column_name": "metricCreatedAt",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "column_default": "now()",
+            "ordinal_position": 3,
+            "identity_generation": null
+        },
+        {
+            "data_type": "bigint",
+            "table_name": "dim.Players",
+            "column_name": "playerKey",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 1,
+            "identity_generation": "BY DEFAULT"
+        },
+        {
+            "data_type": "text",
+            "table_name": "dim.Players",
+            "column_name": "playerName",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 2,
+            "identity_generation": null
+        },
+        {
+            "data_type": "timestamp with time zone",
+            "table_name": "dim.Players",
+            "column_name": "playerCreatedAt",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "column_default": "now()",
+            "ordinal_position": 3,
+            "identity_generation": null
+        },
+        {
+            "data_type": "bigint",
+            "table_name": "dim.Season",
+            "column_name": "seasonKey",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 1,
+            "identity_generation": "BY DEFAULT"
+        },
+        {
+            "data_type": "integer",
+            "table_name": "dim.Season",
+            "column_name": "seasonNo",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 2,
+            "identity_generation": null
+        },
+        {
+            "data_type": "timestamp with time zone",
+            "table_name": "dim.Season",
+            "column_name": "seasonCreatedAt",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "column_default": "now()",
+            "ordinal_position": 3,
+            "identity_generation": null
+        },
+        {
+            "data_type": "bigint",
+            "table_name": "fact.MatchHistory",
+            "column_name": "ratingsId",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 1,
+            "identity_generation": "BY DEFAULT"
+        },
+        {
+            "data_type": "bigint",
+            "table_name": "fact.MatchHistory",
+            "column_name": "playerKey",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 2,
+            "identity_generation": null
+        },
+        {
+            "data_type": "integer",
+            "table_name": "fact.MatchHistory",
+            "column_name": "fixtureKey",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 3,
+            "identity_generation": null
+        },
+        {
+            "data_type": "bigint",
+            "table_name": "fact.MatchHistory",
+            "column_name": "seasonKey",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 4,
+            "identity_generation": null
+        },
+        {
+            "data_type": "bigint",
+            "table_name": "fact.MatchHistory",
+            "column_name": "metricKey",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 5,
+            "identity_generation": null
+        },
+        {
+            "data_type": "double precision",
+            "table_name": "fact.MatchHistory",
+            "column_name": "metricValue",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 6,
+            "identity_generation": null
+        },
+        {
+            "data_type": "timestamp without time zone",
+            "table_name": "fact.MatchHistory",
+            "column_name": "insertDateTime",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "column_default": "now()",
+            "ordinal_position": 7,
+            "identity_generation": null
+        },
+        {
+            "data_type": "bigint",
+            "table_name": "stg.MatchInfo",
+            "column_name": "matchInfoId",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 1,
+            "identity_generation": "BY DEFAULT"
+        },
+        {
+            "data_type": "text",
+            "table_name": "stg.MatchInfo",
+            "column_name": "playerName",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 2,
+            "identity_generation": null
+        },
+        {
+            "data_type": "integer",
+            "table_name": "stg.MatchInfo",
+            "column_name": "playerGoals",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 3,
+            "identity_generation": null
+        },
+        {
+            "data_type": "integer",
+            "table_name": "stg.MatchInfo",
+            "column_name": "playerAssists",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 4,
+            "identity_generation": null
+        },
+        {
+            "data_type": "boolean",
+            "table_name": "stg.MatchInfo",
+            "column_name": "spectatorFlag",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 5,
+            "identity_generation": null
+        },
+        {
+            "data_type": "timestamp with time zone",
+            "table_name": "stg.MatchInfo",
+            "column_name": "createdAt",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "column_default": "now()",
+            "ordinal_position": 6,
+            "identity_generation": null
+        },
+        {
+            "data_type": "bigint",
+            "table_name": "stg.Ratings",
+            "column_name": "ratingsId",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 1,
+            "identity_generation": "BY DEFAULT"
+        },
+        {
+            "data_type": "text",
+            "table_name": "stg.Ratings",
+            "column_name": "playerRated",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 2,
+            "identity_generation": null
+        },
+        {
+            "data_type": "text",
+            "table_name": "stg.Ratings",
+            "column_name": "playerRatedBy",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 3,
+            "identity_generation": null
+        },
+        {
+            "data_type": "smallint",
+            "table_name": "stg.Ratings",
+            "column_name": "rating",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 4,
+            "identity_generation": null
+        },
+        {
+            "data_type": "timestamp with time zone",
+            "table_name": "stg.Ratings",
+            "column_name": "createdAt",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "column_default": "now()",
+            "ordinal_position": 6,
+            "identity_generation": null
+        }
+    ],
+    "metrics": [
+        {
+            "metricKey": 1,
+            "metricName": "Appearance",
+            "metricCreatedAt": "2026-12-09T23:51:35.802283+00:00"
+        },
+        {
+            "metricKey": 2,
+            "metricName": "Goals",
+            "metricCreatedAt": "2026-12-09T23:51:35.802283+00:00"
+        },
+        {
+            "metricKey": 3,
+            "metricName": "Assists",
+            "metricCreatedAt": "2026-12-09T23:51:35.802283+00:00"
+        },
+        {
+            "metricKey": 4,
+            "metricName": "Rating",
+            "metricCreatedAt": "2026-12-09T23:51:35.802283+00:00"
+        }
+    ],
+    "seasons": [
+        {
+            "seasonNo": 1,
+            "seasonKey": 1,
+            "seasonCreatedAt": "2026-12-09T23:56:57.472027+00:00"
+        },
+        {
+            "seasonNo": 2,
+            "seasonKey": 2,
+            "seasonCreatedAt": "2026-12-09T23:56:57.472027+00:00"
+        },
+        {
+            "seasonNo": 3,
+            "seasonKey": 3,
+            "seasonCreatedAt": "2026-12-09T23:56:57.472027+00:00"
+        },
+        {
+            "seasonNo": 4,
+            "seasonKey": 4,
+            "seasonCreatedAt": "2026-12-09T23:56:57.472027+00:00"
+        },
+        {
+            "seasonNo": 5,
+            "seasonKey": 5,
+            "seasonCreatedAt": "2026-12-09T23:56:57.472027+00:00"
+        },
+        {
+            "seasonNo": 6,
+            "seasonKey": 6,
+            "seasonCreatedAt": "2026-12-09T23:56:57.472027+00:00"
+        }
+    ],
+    "constraints": [
+        {
+            "name": "dim.Fixtures_pkey",
+            "table": "dim.Fixtures",
+            "definition": "PRIMARY KEY (\"fixtureKey\")"
+        },
+        {
+            "name": "dim.Players_pkey",
+            "table": "dim.Players",
+            "definition": "PRIMARY KEY (\"playerKey\")"
+        },
+        {
+            "name": "fact.MatchHistory_fixtureKey_fkey",
+            "table": "fact.MatchHistory",
+            "definition": "FOREIGN KEY (\"fixtureKey\") REFERENCES \"dim.Fixtures\"(\"fixtureKey\")"
+        },
+        {
+            "name": "fact.MatchHistory_metricKey_fkey",
+            "table": "fact.MatchHistory",
+            "definition": "FOREIGN KEY (\"metricKey\") REFERENCES \"dim.Metrics\"(\"metricKey\")"
+        },
+        {
+            "name": "fact.MatchHistory_pkey",
+            "table": "fact.MatchHistory",
+            "definition": "PRIMARY KEY (\"ratingsId\")"
+        },
+        {
+            "name": "fact.MatchHistory_playerKey_fkey",
+            "table": "fact.MatchHistory",
+            "definition": "FOREIGN KEY (\"playerKey\") REFERENCES \"dim.Players\"(\"playerKey\")"
+        },
+        {
+            "name": "fact.MatchHistory_seasonKey_fkey",
+            "table": "fact.MatchHistory",
+            "definition": "FOREIGN KEY (\"seasonKey\") REFERENCES \"dim.Season\"(\"seasonKey\")"
+        },
+        {
+            "name": "stg.MatchInfo_pkey",
+            "table": "stg.MatchInfo",
+            "definition": "PRIMARY KEY (\"matchInfoId\")"
+        },
+        {
+            "name": "stg.Ratings_pkey",
+            "table": "stg.Ratings",
+            "definition": "PRIMARY KEY (\"ratingsId\")"
+        }
+    ]
+}
