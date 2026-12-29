@@ -5,18 +5,14 @@ writing rows to Supabase.
 """
 
 import argparse
-from pathlib import Path
-from urllib.parse import urlsplit
 
 import requests
-from dotenv import dotenv_values
 
 from scrape_fixtures import scrape_fixtures
 from scrape_league import scrape_league
+from supabase_config import supabase_config
 
 
-# Resolve credentials relative to this file so the working directory does not matter.
-ENV_FILE = Path(__file__).resolve().parents[1] / "environment" / ".env"
 # Both tables live in public. The stg. prefix is part of each literal table name.
 SCHEMA = "public"
 TIMEOUT = (10, 30)  # Connect and read timeouts, in seconds.
@@ -48,33 +44,6 @@ DIVISION_COLUMNS = {
     "goalDifference": "goal_difference",
     "points": "points",
 }
-
-
-def supabase_config():
-    """Read the project URL and build authentication headers from environment/.env."""
-    config = dotenv_values(ENV_FILE)
-    url = (config.get("SUPABASE_URL") or "").strip().rstrip("/")
-    key = (config.get("SUPABASE_SECRET_KEY") or "").strip()
-    parsed_url = urlsplit(url)
-    # The loader appends /rest/v1 itself and sends the secret key over HTTPS.
-    if (
-        parsed_url.scheme != "https"
-        or not parsed_url.hostname
-        or parsed_url.username is not None
-        or parsed_url.path
-        or parsed_url.query
-        or parsed_url.fragment
-        or not key
-    ):
-        raise ValueError(
-            "Set SUPABASE_URL to the HTTPS project URL and set SUPABASE_SECRET_KEY in environment/.env."
-        )
-
-    # Send the key in apikey. Legacy service_role JWTs also use a Bearer header.
-    headers = {"apikey": key}
-    if key.count(".") == 2:
-        headers["Authorization"] = f"Bearer {key}"
-    return f"{url}/rest/v1", headers
 
 
 def check_response(response, action, table, conflict_columns):
@@ -163,33 +132,44 @@ def main():
     parser.add_argument(
         "--dry-run", action="store_true", help="Scrape and check the Supabase table columns without writing rows."
     )
+    parser.add_argument(
+        "--table", choices=("both", "division", "fixtures"), default="both",
+        help="Choose which staging tables to refresh.",
+    )
     args = parser.parse_args()
 
     rest_url, headers = supabase_config()
 
-    fixtures, failed_dates = scrape_fixtures()
-    # A failed date could leave some fixture data stale, so stop the entire load.
-    if failed_dates:
-        dates = ", ".join(map(str, failed_dates))
-        raise RuntimeError(f"Fixture scrape incomplete for {dates}. No staging rows were written.")
+    fixtures = []
+    if args.table in ("both", "fixtures"):
+        fixtures, failed_dates = scrape_fixtures()
+        # A failed date could leave fixture data stale, so stop the entire load.
+        if failed_dates:
+            dates = ", ".join(map(str, failed_dates))
+            raise RuntimeError(f"Fixture scrape incomplete for {dates}. No staging rows were written.")
+        if not fixtures:
+            raise RuntimeError("No fixtures were returned. Staging was not refreshed.")
 
-    standings = scrape_league()
-    # Standings from different divisions can share the same rank. The target
-    # stores one division because position alone identifies a row.
-    if len({row["division"] for row in standings}) > 1:
-        raise ValueError('Table public."stg.Division" uses position as its primary key and can hold only one division.')
+    standings = []
+    if args.table in ("both", "division"):
+        standings = scrape_league()
+        if not standings:
+            raise RuntimeError("No standings were returned. Staging was not refreshed.")
+        # Position alone is the target key, so combining divisions is ambiguous.
+        if len({row["division"] for row in standings}) > 1:
+            raise ValueError('Table public."stg.Division" uses position as its primary key and can hold only one division.')
 
     # Each batch holds the literal table name, mapped rows, and conflict key columns.
     batches = [
         ("stg.Division", map_columns(standings, DIVISION_COLUMNS), ("position",)),
         ("stg.Fixtures", map_columns(fixtures, FIXTURE_COLUMNS), ("fixtureId",)),
     ]
+    batches = [batch for batch in batches if batch[1]]
     for table, rows, conflict_columns in batches:
         validate_keys(table, rows, conflict_columns)
         print(f'Prepared {len(rows)} rows for {SCHEMA}."{table}".')
 
-    # Skip empty batches because there are no rows or payload columns to send.
-    load_tables(rest_url, headers, [batch for batch in batches if batch[1]], args.dry_run)
+    load_tables(rest_url, headers, batches, args.dry_run)
     if args.dry_run:
         print("Dry run complete. No rows were written.")
 
